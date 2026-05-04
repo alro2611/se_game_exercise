@@ -39,10 +39,12 @@ elif user_choice == "Scissors":
         print("Computer wins!")
 
 # now adding while loop to allow user to play multiple times
-play_again = input("Do you want to play again? (yes/no)")
-while play_again.lower() == "yes":
-    user_choice = input("Rock, Paper, Scissors?")
+import random
 
+def random_number_within_range(lowest_number, highest_number):
+    return random.randint(lowest_number, highest_number)
+user_choice = input("Rock, Paper, Scissors?")
+while True:
     computer_choice = random_number_within_range(1, 3)
 
     if computer_choice == 1:
@@ -77,3 +79,5 @@ while play_again.lower() == "yes":
             print("Computer wins!")
 
     play_again = input("Do you want to play again? (yes/no)")
+    if play_again.lower() != "yes":
+        break 
